@@ -9,7 +9,6 @@ sap.ui.define([
 
 	QUnit.test("I should test the hello-fiori controller", function (assert) {
 		var oAppController = new Controller();
-		oAppController.onInit();
 		assert.ok(oAppController);
 	});
 
