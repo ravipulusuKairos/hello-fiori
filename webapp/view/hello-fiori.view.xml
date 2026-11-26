@@ -1,0 +1,11 @@
+<mvc:View controllerName="demo.hellofiori.controller.hello-fiori"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+        <VBox class="sapUiSmallMargin">
+            <Label text="Your name" labelFor="nameInput" />
+            <Input id="nameInput" placeholder="Enter your name dd" />
+            <Button text="Say Hello" press=".onSayHello" />
+        </VBox>
+    </Page>
+</mvc:View>
