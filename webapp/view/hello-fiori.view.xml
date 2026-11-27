@@ -1,16 +1,16 @@
-﻿<mvc:View controllerName="demo.hellofiori.controller.hello-fiori"
+<mvc:View controllerName="demo.hellofiori.controller.hello-fiori"
     xmlns:mvc="sap.ui.core.mvc"
     xmlns="sap.m">
-    <Page id="page" title="{i18n>title}">
+    <Page id="page" title="{i18n>title}" busy="{directory>/busy}" busyIndicatorDelay="0">
         <VBox class="sapUiResponsiveContentPadding">
             <Panel headerText="{directory>/editorTitle}" visible="{directory>/editing}">
                 <VBox class="sapUiSmallMarginBottom">
                     <Label text="{i18n>name}" labelFor="employeeName" required="true" />
-                    <Input id="employeeName" value="{directory>/draft/name}" valueLiveUpdate="true" />
+                    <Input id="employeeName" maxLength="120" value="{directory>/draft/name}" valueLiveUpdate="true" />
                     <Label text="{i18n>email}" labelFor="employeeEmail" required="true" />
-                    <Input id="employeeEmail" value="{directory>/draft/email}" valueLiveUpdate="true" type="Email" />
+                    <Input id="employeeEmail" maxLength="254" value="{directory>/draft/email}" valueLiveUpdate="true" type="Email" />
                     <Label text="{i18n>department}" labelFor="employeeDepartment" required="true" />
-                    <Input id="employeeDepartment" value="{directory>/draft/department}" valueLiveUpdate="true" />
+                    <Input id="employeeDepartment" maxLength="120" value="{directory>/draft/department}" valueLiveUpdate="true" />
                 </VBox>
                 <Button text="{i18n>save}" type="Emphasized" press=".onSave" class="sapUiTinyMarginEnd" />
                 <Button text="{i18n>cancel}" press=".onCancel" />
@@ -20,8 +20,10 @@
                     <OverflowToolbar>
                         <Title text="{i18n>employees}" />
                         <ToolbarSpacer />
+                        <Button icon="sap-icon://refresh" tooltip="{i18n>refreshEmployees}"
+                            enabled="{= !${directory>/editing} }" press=".onRefresh" />
                         <Button text="{i18n>addEmployee}" icon="sap-icon://add" type="Emphasized"
-                            enabled="{= !${directory>/editing} }" press=".onAdd" />
+                            enabled="{= ${directory>/ready} &amp;&amp; !${directory>/editing} }" press=".onAdd" />
                     </OverflowToolbar>
                 </headerToolbar>
                 <columns>
@@ -38,9 +40,9 @@
                             <Text text="{directory>department}" />
                             <HBox>
                                 <Button icon="sap-icon://edit" tooltip="{i18n>editEmployee}" type="Transparent"
-                                    enabled="{= !${directory>/editing} }" press=".onEdit" />
+                                    enabled="{= ${directory>/ready} &amp;&amp; !${directory>/editing} }" press=".onEdit" />
                                 <Button icon="sap-icon://delete" tooltip="{i18n>deleteEmployee}" type="Transparent"
-                                    enabled="{= !${directory>/editing} }" press=".onDelete" />
+                                    enabled="{= ${directory>/ready} &amp;&amp; !${directory>/editing} }" press=".onDelete" />
                             </HBox>
                         </cells>
                     </ColumnListItem>

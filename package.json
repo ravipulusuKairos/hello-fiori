@@ -8,11 +8,15 @@
     "sapui5"
   ],
   "main": "webapp/index.html",
-  "dependencies": {},
+  "dependencies": {
+    "@cap-js/sqlite": "^3.1.3",
+    "@sap/cds": "^10.2.2",
+    "@sap/cds-dk": "^10.2.1"
+  },
   "devDependencies": {
-    "@ui5/cli": "^4.0.33",
-    "@sap/ux-ui5-tooling": "1",
     "@sap-ux/eslint-plugin-fiori-tools": "^10.0.0",
+    "@sap/ux-ui5-tooling": "1",
+    "@ui5/cli": "^4.0.33",
     "eslint": "^10"
   },
   "scripts": {
@@ -25,7 +29,9 @@
     "start-noflp": "fiori run --open \"/index.html?sap-ui-xx-viewCache=false\"",
     "int-test": "fiori run --open \"test/integration/opaTests.qunit.html\"",
     "start-variants-management": "fiori run --open \"/preview.html#app-preview\"",
-    "unit-test": "fiori run --open \"test/unit/unitTests.qunit.html\""
+    "unit-test": "fiori run --open \"test/unit/unitTests.qunit.html\"",
+    "cap:init": "cds deploy",
+    "cap:start": "cds serve --port 4004"
   },
   "sapuxLayer": "CUSTOMER_BASE"
 }
